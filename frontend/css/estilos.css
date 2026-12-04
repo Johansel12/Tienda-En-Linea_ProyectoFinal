@@ -1,0 +1,304 @@
+/* ===== Estilos generales de la tienda (los usan todas las pantallas) =====
+   Tema: TROPICAL ITLA
+   Azul institucional del ITLA + turquesa del mar Caribe, mango, coral y arena. */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap');
+
+:root {
+  /* Base institucional */
+  --azul-itla: #1b3a7a;          /* azul del logo del ITLA */
+  --azul-noche: #10265a;
+  /* Acentos tropicales */
+  --turquesa: #12a5a0;
+  --turquesa-oscuro: #0b7f86;
+  --mango: #ffb627;
+  --coral: #ff6f59;
+  --palma: #2f9e6a;
+  --arena: #fff6e6;
+  --espuma: #e9f8f6;
+
+  /* Variables que usan las pantallas (mismos nombres de antes) */
+  --color-primario: var(--azul-itla);
+  --color-primario-oscuro: var(--azul-noche);
+  --color-acento: var(--mango);
+  --color-fondo: var(--arena);
+  --color-tarjeta: #ffffff;
+  --color-texto: #1d2433;
+  --color-suave: #5d6678;
+  --color-borde: #e6dcc8;
+  --color-error: #c0392b;
+  --color-exito: var(--palma);
+
+  --degradado-mar: linear-gradient(135deg, var(--turquesa-oscuro) 0%, var(--azul-itla) 100%);
+  --degradado-atardecer: linear-gradient(90deg, var(--turquesa) 0%, var(--mango) 55%, var(--coral) 100%);
+
+  --fuente-titulos: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --fuente-texto: "Nunito", "Segoe UI", system-ui, sans-serif;
+
+  --radio: 16px;
+  --sombra: 0 10px 30px rgba(27, 58, 122, 0.10);
+  --sombra-suave: 0 4px 14px rgba(27, 58, 122, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--fuente-texto);
+  color: var(--color-texto);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Arena con "soles" suaves de turquesa y coral */
+  background:
+    radial-gradient(circle at 8% 18%, rgba(18, 165, 160, 0.12) 0, transparent 32%),
+    radial-gradient(circle at 92% 75%, rgba(255, 111, 89, 0.10) 0, transparent 30%),
+    var(--color-fondo);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fuente-titulos);
+  color: var(--azul-itla);
+  line-height: 1.2;
+}
+
+a { color: var(--turquesa-oscuro); font-weight: 600; }
+a:hover { color: var(--azul-itla); }
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+/* ===== Barra de navegación ===== */
+.nav {
+  position: relative;
+  background: var(--degradado-mar);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(16, 38, 90, 0.25);
+}
+/* Franja de atardecer debajo de la barra */
+.nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 4px;
+  background: var(--degradado-atardecer);
+}
+.nav__contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.nav__logo {
+  color: #fff;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.nav__logo span { color: var(--mango); }
+.nav__logo:hover { color: #fff; }
+.nav__enlaces {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.nav__enlaces a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+.nav__enlaces a:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.nav__enlaces a.activo { background: var(--mango); color: var(--azul-noche); }
+.nav__usuario { font-size: 0.92rem; opacity: 0.95; margin-left: 0.4rem; }
+.nav__rol {
+  background: var(--coral);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  margin-left: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Botones ===== */
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s, background 0.2s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn--primario {
+  background: var(--degradado-mar);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(11, 127, 134, 0.30);
+}
+.btn--primario:hover:not(:disabled) { filter: brightness(1.1); color: #fff; }
+/* Para acciones llamativas: "Agregar al carrito", "Hacer pedido" */
+.btn--acento {
+  background: var(--mango);
+  color: var(--azul-noche);
+  box-shadow: 0 6px 16px rgba(255, 182, 39, 0.35);
+}
+.btn--acento:hover:not(:disabled) { background: #ffa600; color: var(--azul-noche); }
+/* Para eliminar */
+.btn--peligro { background: var(--coral); color: #fff; }
+.btn--peligro:hover:not(:disabled) { background: #f0533c; color: #fff; }
+.btn--secundario {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  padding: 0.3rem 0.9rem;
+  font-size: 0.88rem;
+}
+.btn--secundario:hover:not(:disabled) { background: #fff; color: var(--azul-itla); transform: none; }
+.btn--bloque { width: 100%; }
+
+/* ===== Formularios ===== */
+.tarjeta-form {
+  position: relative;
+  background: var(--color-tarjeta);
+  max-width: 440px;
+  margin: 1.5rem auto;
+  padding: 2.4rem 2.2rem 2rem;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+/* Franja tropical arriba de la tarjeta */
+.tarjeta-form::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--degradado-atardecer);
+}
+.tarjeta-form h1 { font-size: 2rem; margin-bottom: 0.2rem; }
+.tarjeta-form .subtitulo { color: var(--color-suave); margin-bottom: 1.6rem; }
+
+.campo { margin-bottom: 1.1rem; }
+.campo label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  font-size: 0.93rem;
+  color: var(--azul-itla);
+}
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 12px;
+  background: #fffdf8;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-texto);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--turquesa);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(18, 165, 160, 0.18);
+}
+.campo .ayuda { font-size: 0.82rem; color: var(--color-suave); }
+
+.pie-form { margin-top: 1.3rem; text-align: center; font-size: 0.95rem; color: var(--color-suave); }
+
+/* ===== Tarjetas y cuadrícula (para catálogo, carrito y panel) ===== */
+.tarjeta {
+  background: var(--color-tarjeta);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.tarjeta:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.4rem;
+}
+.etiqueta {
+  display: inline-block;
+  background: var(--espuma);
+  color: var(--turquesa-oscuro);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+.precio {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--coral);
+}
+
+/* ===== Mensajes ===== */
+.alerta {
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-left: 5px solid;
+}
+.alerta--error { background: #fdecea; color: var(--color-error); border-color: var(--coral); }
+.alerta--exito { background: #e6f6ee; color: #1f7a50; border-color: var(--palma); }
+.oculto { display: none !important; }
+
+/* ===== Pie de página ===== */
+.pie {
+  text-align: center;
+  padding: 1.2rem 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  background: var(--azul-noche);
+  border-top: 4px solid transparent;
+  border-image: var(--degradado-atardecer) 1;
+}
+
+@media (max-width: 600px) {
+  .nav__contenido { flex-direction: column; align-items: flex-start; }
+  .tarjeta-form { padding: 1.8rem 1.3rem 1.5rem; margin: 0.5rem auto; }
+  .tarjeta-form h1 { font-size: 1.7rem; }
+}
