@@ -9,7 +9,7 @@ Es una tienda en línea donde los clientes pueden ver los productos, agregarlos 
 | Nombre | Matrícula | Qué hizo |
 |--------|-----------|----------|
 | Johansel Beltre de León | 2025-1877 | La base del proyecto y la autenticación: estructura del backend, modelo de usuario, registro, login con JWT, los middlewares que protegen las rutas por rol, las pantallas de login y registro, y el menú que cambia según quién inicia sesión |
-| Raynel Idel Luzon Columna | 2025-1833 | Productos y catálogo: modelo de producto, crear, editar y eliminar productos con foto, el buscador, el filtro por categoría y las pantallas del catálogo y del detalle |
+| Raynel Idel Luzon Columna | 2025-1433 | Productos y catálogo: modelo de producto, crear, editar y eliminar productos con foto, el buscador, el filtro por categoría y las pantallas del catálogo y del detalle |
 | Allan Odalis Sarante Medina | 2023-1321 | Carrito y pedidos: modelo de pedido, crear el pedido calculando el total y descontando el stock, el historial de "Mis pedidos" y la pantalla del carrito |
 | Coralia Cruceta De La Cruz | 2025-2891 | Panel de administración y documentación: el panel del admin para productos y pedidos, el cambio de estado de los pedidos, el seed, el README y el informe |
 
