@@ -14,7 +14,7 @@ const productoSchema = new mongoose.Schema({
   precio: {
     type: Number,
     required: true,
-    min: 0
+    min: [0.01, 'El precio debe ser mayor que 0']
   },
   stock: {
     type: Number,
@@ -33,6 +33,10 @@ const productoSchema = new mongoose.Schema({
   imagen: {
     type: String,
     default: ''
+  },
+  fechaCreacion: {
+    type: Date,
+    default: Date.now
   }
 });
 
