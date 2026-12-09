@@ -61,6 +61,19 @@ Inicia sesión como cliente y crea un pedido desde el carrito. Luego inicia sesi
 como administrador, abre `admin.html` y cambia el estado del pedido. El cliente
 puede comprobar el cambio entrando nuevamente a **Mis pedidos**.
 
+## Preparar el catálogo para el video
+
+1. Inicia sesión como administrador y abre `admin.html`.
+2. Si el carrito muestra «Stock insuficiente» para un producto, búscalo en el panel,
+   pulsa **Editar** y guarda un stock suficiente para la compra de demostración.
+   Por ejemplo, deja 5 unidades si comprarás 1 durante el video.
+3. Agrega productos de muestra desde el panel con nombre, descripción, precio,
+   categoría y stock positivo. Si usas Postman, envía `POST /productos` para crear
+   un producto o `PUT /productos/:id` con `{"stock":5}` para actualizar uno
+   existente. Ambas rutas requieren el token de administrador.
+4. Entra como cliente, agrega un producto al carrito y verifica que se pueda
+   completar un pedido con la cantidad seleccionada.
+
 ## Rutas de la API
 
 | Método | Ruta | Para qué sirve | Quién la puede usar |
