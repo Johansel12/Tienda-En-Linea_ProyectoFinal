@@ -61,18 +61,22 @@ Inicia sesión como cliente y crea un pedido desde el carrito. Luego inicia sesi
 como administrador, abre `admin.html` y cambia el estado del pedido. El cliente
 puede comprobar el cambio entrando nuevamente a **Mis pedidos**.
 
-## Preparar el catálogo para el video
+### Carrito y pedidos (Allan Sarante, 2023-1321)
 
-1. Inicia sesión como administrador y abre `admin.html`.
-2. Si el carrito muestra «Stock insuficiente» para un producto, búscalo en el panel,
-   pulsa **Editar** y guarda un stock suficiente para la compra de demostración.
-   Por ejemplo, deja 5 unidades si comprarás 1 durante el video.
-3. Agrega productos de muestra desde el panel con nombre, descripción, precio,
-   categoría y stock positivo. Si usas Postman, envía `POST /productos` para crear
-   un producto o `PUT /productos/:id` con `{"stock":5}` para actualizar uno
-   existente. Ambas rutas requieren el token de administrador.
-4. Entra como cliente, agrega un producto al carrito y verifica que se pueda
-   completar un pedido con la cantidad seleccionada.
+*Backend*
+
+- `models/Pedido.js`: pedido con usuario (referencia), items (producto, nombre, precio y cantidad), total, estado (pendiente, enviado o entregado) y fecha.
+- `POST /pedidos` (cliente): recibe `{ items: [{ producto, cantidad }] }`.
+  - El total lo calcula el backend con los precios de la base de datos, no con los que manda el navegador.
+  - Descuenta el stock de cada producto. Si no alcanza, responde `400` con un mensaje claro y no se crea el pedido.
+  - Si algo falla a mitad del proceso, devuelve el stock ya descontado.
+- `GET /pedidos/mis-pedidos` (cliente): devuelve solo los pedidos del usuario que inició sesión, del más nuevo al más viejo.
+- Ambas rutas usan `verificarToken` y `verificarRol('cliente')`: `401` sin token y `403` si el rol no corresponde.
+
+*Frontend*
+
+- `carrito.html`: cantidades editables, botón de quitar, total y botón de hacer pedido. El carrito se guarda en `localStorage` (clave `tienda_carrito`) y se conserva al recargar o cerrar sesión. Si cambió el precio o el stock de un producto, el carrito se actualiza solo y avisa. Si no hay sesión, manda al login y luego regresa al carrito.
+- `mis-pedidos.html`: historial con fecha, estado, productos y total (solo para clientes).
 
 ## Rutas de la API
 
