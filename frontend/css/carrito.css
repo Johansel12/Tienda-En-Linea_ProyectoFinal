@@ -1,0 +1,44 @@
+/* Estilos del carrito y de "Mis pedidos" (usa las variables de estilos.css) */
+.tabla-scroll { overflow-x: auto; }
+
+.tabla-carrito {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-tarjeta);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave);
+  overflow: hidden;
+}
+.tabla-carrito th, .tabla-carrito td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+  vertical-align: middle;
+}
+.tabla-carrito th { background: var(--espuma); color: var(--azul-itla); font-family: var(--fuente-titulos); }
+
+.carrito__producto { display: flex; align-items: center; gap: 0.8rem; }
+.carrito__foto {
+  width: 56px; height: 56px; object-fit: cover; border-radius: 10px;
+  background: var(--espuma); flex-shrink: 0;
+}
+.carrito__cantidad { width: 5rem; padding: 0.4rem; border: 1px solid var(--color-borde); border-radius: 8px; font: inherit; }
+
+.carrito__resumen {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem; margin-top: 1.2rem;
+}
+.carrito__total { font-family: var(--fuente-titulos); font-size: 1.6rem; color: var(--azul-itla); }
+.carrito__acciones { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+.pedido { padding: 1.2rem 1.4rem; margin-bottom: 1rem; }
+.pedido__cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+.pedido__fecha { color: var(--color-suave); font-size: 0.9rem; }
+.pedido__lista { list-style: none; padding: 0; margin: 0 0 0.6rem; }
+.pedido__lista li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; border-bottom: 1px dashed var(--color-borde); }
+.pedido__total { text-align: right; font-weight: 700; font-size: 1.1rem; color: var(--azul-itla); }
+
+.estado { padding: 0.15rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; text-transform: capitalize; }
+.estado--pendiente { background: #fff1d1; color: #8a5a00; }
+.estado--enviado { background: #dbeaff; color: #1b3a7a; }
+.estado--entregado { background: #e6f6ee; color: #1f7a50; }

@@ -30,7 +30,7 @@ app.use('/productos', require('./routes/productos'));
 
 // Los demás integrantes descomentan su línea cuando suban su archivo de rutas:
 // app.use('/productos', require('./routes/productos')); // Integrante 2
-// app.use('/pedidos', require('./routes/pedidos'));     // Integrantes 3 y 4
+app.use('/pedidos', require('./routes/pedidos'));     // Integrantes 3 y 4
 
 // ---------- Ruta no encontrada (404) ----------
 app.use((req, res) => {
