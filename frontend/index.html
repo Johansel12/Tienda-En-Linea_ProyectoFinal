@@ -9,15 +9,42 @@
 <body>
   <header id="nav"></header>
 
-  <main>
-    <!-- El integrante 2 reemplaza este contenido con el catálogo (tarjetas, buscador y filtro) -->
-    <h1>Catálogo</h1>
-    <p>Aquí irá el catálogo de productos.</p>
+  <main class="contenedor">
+    <h1>Catálogo de productos</h1>
+
+    <section class="filtros">
+      <input
+        type="text"
+        id="buscador"
+        placeholder="Buscar productos..."
+      >
+
+      <select id="filtro-categoria">
+        <option value="">Todas las categorías</option>
+      </select>
+
+      <select id="filtro-precio">
+        <option value="">Todos los precios</option>
+        <option value="10000">Hasta RD$10,000</option>
+        <option value="25000">Hasta RD$25,000</option>
+        <option value="50000">Hasta RD$50,000</option>
+      </select>
+    </section>
+
+    <p id="alerta-catalogo" role="status"></p>
+
+    <section id="lista-catalogo" class="grid-tarjetas">
+      Cargando productos...
+    </section>
   </main>
 
-  <footer class="pie">Proyecto Final · Programación Web · ITLA</footer>
+  <footer class="pie">
+    Proyecto Final · Programación Web · ITLA
+  </footer>
 
   <script src="js/sesion.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/carritoStorage.js"></script>
+  <script src="js/catalogo.js"></script>
 </body>
 </html>
