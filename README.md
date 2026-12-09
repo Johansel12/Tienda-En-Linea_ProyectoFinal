@@ -35,10 +35,9 @@ PORT=3000
 JWT_SECRET=cualquier_clave_larga
 ```
 
-Luego se cargan los datos de prueba y se levanta el servidor:
+Para levantar el servidor:
 
 ```bash
-npm run seed
 npm run dev
 ```
 
@@ -46,12 +45,21 @@ Con eso ya se puede abrir http://localhost:3000 en el navegador. El mismo servid
 
 ## Usuarios de prueba
 
-Estos se crean cuando se corre `npm run seed`:
+Usa una base separada de desarrollo llamada `tienda_pruebas` en la URI del `.env`.
+En el mismo archivo agrega `SEED_DB=tienda_pruebas` y define contraseñas distintas de
+al menos 12 caracteres en `SEED_ADMIN_PASSWORD` y `SEED_CLIENTE_PASSWORD`.
+Desde `backend`, ejecuta `npm run seed` (en PowerShell, `npm.cmd run seed`).
+El script crea los usuarios y un producto de demostración en la base de pruebas.
+Si repites el comando, conserva los datos y las contraseñas existentes.
 
 | Rol | Email | Contraseña |
 |-----|-------|------------|
-| Admin | | |
-| Cliente | | |
+| Admin | admin-prueba@example.com | La configurada en `SEED_ADMIN_PASSWORD` |
+| Cliente | cliente-prueba@example.com | La configurada en `SEED_CLIENTE_PASSWORD` |
+
+Inicia sesión como cliente y crea un pedido desde el carrito. Luego inicia sesión
+como administrador, abre `admin.html` y cambia el estado del pedido. El cliente
+puede comprobar el cambio entrando nuevamente a **Mis pedidos**.
 
 ## Rutas de la API
 
