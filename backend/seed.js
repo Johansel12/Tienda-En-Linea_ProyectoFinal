@@ -1,10 +1,15 @@
+// Script de siembra: llena la base de datos con productos y usuarios de prueba.
+// Se ejecuta desde la carpeta backend con:  npm run seed
+// Usa la misma conexión que el servidor (MONGODB_URI del archivo .env).
 require('dotenv').config();
 const mongoose = require('mongoose');
-const Usuario = require('./models/Usuario');
 const Producto = require('./models/Producto');
+const Usuario = require('./models/Usuario');
 const Pedido = require('./models/Pedido');
 
+// Fotos con URL pública (Opción B del proyecto)
 const fotos = 'https://cdn.dummyjson.com/product-images';
+
 const productos = [
   { nombre: 'Cama doble', descripcion: 'Cama para dormitorio', categoria: 'Hogar', precio: 24500, stock: 8, imagen: `${fotos}/furniture/annibale-colombo-bed/thumbnail.webp` },
   { nombre: 'Sofá de sala', descripcion: 'Sofá tapizado para la sala', categoria: 'Hogar', precio: 18900, stock: 10, imagen: `${fotos}/furniture/annibale-colombo-sofa/thumbnail.webp` },
@@ -14,36 +19,44 @@ const productos = [
   { nombre: 'Alimento para gato', descripcion: 'Alimento para gato por paquete', categoria: 'Supermercado', precio: 325, stock: 22, imagen: `${fotos}/groceries/cat-food/thumbnail.webp` }
 ];
 
-async function cargarDatos() {
-  const { MONGODB_URI, SEED_DB, SEED_ADMIN_PASSWORD, SEED_CLIENTE_PASSWORD } = process.env;
-  if (!MONGODB_URI || !/^tienda_pruebas(?:_[a-z0-9]+)?$/.test(SEED_DB || '') ||
-      [SEED_ADMIN_PASSWORD, SEED_CLIENTE_PASSWORD].some(password => !password || password.length < 12) ||
-      SEED_ADMIN_PASSWORD === SEED_CLIENTE_PASSWORD) {
-    throw new Error('Configura SEED_DB y dos contraseñas de prueba distintas de al menos 12 caracteres.');
-  }
+const sembrar = async () => {
+  try {
+    if (!process.env.MONGODB_URI) {
+      throw new Error('Falta MONGODB_URI en el archivo .env (copia .env.example como .env)');
+    }
 
-  await mongoose.connect(MONGODB_URI, { dbName: SEED_DB });
-  if (process.argv.includes('--reset')) {
+    await mongoose.connect(process.env.MONGODB_URI);
+
+    // Borrar datos anteriores para que no se dupliquen al ejecutarlo varias veces
     await Pedido.deleteMany({});
     await Producto.deleteMany({});
     await Usuario.deleteMany({});
-  }
-  for (const [rol, password] of [['admin', SEED_ADMIN_PASSWORD], ['cliente', SEED_CLIENTE_PASSWORD]]) {
-    const email = `${rol}-prueba@example.com`;
-    if (!(await Usuario.exists({ email }))) {
-      await Usuario.create({ nombre: `Usuario ${rol} de prueba`, email, password, rol });
-    }
-  }
 
-  for (const producto of productos) {
-    await Producto.updateOne({ nombre: producto.nombre }, {
-      $setOnInsert: producto
-    }, { upsert: true, runValidators: true });
-  }
-  console.log(`Datos de prueba disponibles en ${SEED_DB}.`);
-}
+    await Producto.insertMany(productos);
 
-cargarDatos().catch(error => {
-  console.error(error.name === 'Error' ? error.message : 'No se pudieron cargar los datos de prueba.');
-  process.exitCode = 1;
-}).finally(() => mongoose.disconnect());
+    // Se usa create() (no insertMany) para que el modelo Usuario encripte
+    // la contraseña con bcryptjs antes de guardarla, igual que en el registro.
+    await Usuario.create({
+      nombre: 'Administrador',
+      email: 'admin@tienda.com',
+      password: 'admin123',
+      rol: 'admin'
+    });
+
+    await Usuario.create({
+      nombre: 'Cliente de prueba',
+      email: 'cliente@tienda.com',
+      password: 'cliente123',
+      rol: 'cliente'
+    });
+
+    console.log(`Datos de prueba creados: ${productos.length} productos, 1 admin y 1 cliente`);
+  } catch (error) {
+    console.error('Error al sembrar los datos:', error.message);
+    process.exitCode = 1;
+  } finally {
+    await mongoose.disconnect();
+  }
+};
+
+sembrar();
