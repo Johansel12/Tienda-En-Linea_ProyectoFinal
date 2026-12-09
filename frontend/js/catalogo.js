@@ -64,11 +64,21 @@ function mostrarProductos() {
       imagen.style.width = '100%';
       imagen.style.height = '160px';
       imagen.style.objectFit = 'contain';
-      tarjeta.appendChild(imagen);
+
+      // La foto lleva al detalle del producto
+      const enlaceFoto = document.createElement('a');
+      enlaceFoto.href = `producto.html?id=${producto._id}`;
+      enlaceFoto.appendChild(imagen);
+      tarjeta.appendChild(enlaceFoto);
     }
 
+    // El nombre también lleva al detalle
     const nombre = document.createElement('h3');
-    nombre.textContent = producto.nombre;
+    const enlaceNombre = document.createElement('a');
+    enlaceNombre.href = `producto.html?id=${producto._id}`;
+    enlaceNombre.className = 'tarjeta__enlace';
+    enlaceNombre.textContent = producto.nombre;
+    nombre.appendChild(enlaceNombre);
 
     const descripcion = document.createElement('p');
     descripcion.textContent = producto.descripcion;
