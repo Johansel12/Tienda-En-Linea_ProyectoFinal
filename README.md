@@ -35,35 +35,29 @@ PORT=3000
 JWT_SECRET=cualquier_clave_larga
 ```
 
-Para levantar el servidor:
+Luego se cargan los datos de prueba y se levanta el servidor:
 
 ```bash
+npm run seed
 npm run dev
 ```
+
+El seed borra lo que haya en la base y crea 6 productos de dos categorías (Hogar y Supermercado), un administrador y un cliente. Se puede correr las veces que sea, no se duplica nada.
 
 Con eso ya se puede abrir http://localhost:3000 en el navegador. El mismo servidor muestra las páginas, así que no hace falta abrir el frontend por separado.
 
 ## Usuarios de prueba
 
-Usa una base separada de desarrollo llamada `tienda_pruebas` en la URI del `.env`.
-En el mismo archivo agrega `SEED_DB=tienda_pruebas` y define contraseñas distintas de
-al menos 12 caracteres en `SEED_ADMIN_PASSWORD` y `SEED_CLIENTE_PASSWORD`.
-Desde `backend`, ejecuta `npm run seed` (en PowerShell, `npm.cmd run seed`).
-El script crea los usuarios y seis productos con fotos en dos categorías en la
-base de pruebas. Las fotos de demostración se cargan desde [DummyJSON](https://dummyjson.com/docs/products).
-Si repites el comando, conserva los datos y las contraseñas existentes.
-Para empezar de nuevo, ejecuta `npm run seed -- --reset` (en PowerShell,
-`npm.cmd run seed -- --reset`). Esta opción borra los usuarios, productos y
-pedidos de la base indicada en `SEED_DB` antes de cargar los datos otra vez.
+Estos se crean cuando se corre `npm run seed`:
 
 | Rol | Email | Contraseña |
 |-----|-------|------------|
-| Admin | admin-prueba@example.com | La configurada en `SEED_ADMIN_PASSWORD` |
-| Cliente | cliente-prueba@example.com | La configurada en `SEED_CLIENTE_PASSWORD` |
+| Admin | admin@tienda.com | admin123 |
+| Cliente | cliente@tienda.com | cliente123 |
 
-Inicia sesión como cliente y crea un pedido desde el carrito. Luego inicia sesión
-como administrador, abre `admin.html` y cambia el estado del pedido. El cliente
-puede comprobar el cambio entrando nuevamente a **Mis pedidos**.
+Para probar todo: entrar como cliente, agregar productos al carrito y hacer un pedido. Después entrar como admin en `admin.html`, cambiar el estado del pedido, y volver a entrar como cliente para verlo en **Mis pedidos**.
+
+Las fotos de los productos de prueba son URLs públicas de [DummyJSON](https://dummyjson.com/docs/products), así que hace falta internet para verlas.
 
 ### Carrito y pedidos
 

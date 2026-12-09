@@ -384,6 +384,45 @@ main .btn--secundario:hover:not(:disabled) { background: var(--azul-itla); color
 }
 .detalle__cantidad { margin-bottom: 0; width: 7rem; }
 
+/* ===== Tabla de pedidos del panel admin ===== */
+.tabla-scroll { overflow-x: auto; }
+.tabla-pedidos {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-tarjeta);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave);
+  overflow: hidden;
+  margin-top: 0.8rem;
+}
+.tabla-pedidos th,
+.tabla-pedidos td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+  vertical-align: top;
+}
+.tabla-pedidos th {
+  background: var(--espuma);
+  color: var(--azul-itla);
+  font-family: var(--fuente-titulos);
+}
+.tabla-pedidos small { color: var(--color-suave); }
+.tabla-pedidos__items { list-style: none; padding: 0; margin: 0; }
+.selector-estado {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-borde);
+  font: inherit;
+  font-weight: 700;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+.selector-estado.estado--pendiente { background: #fff1d1; color: #8a5a00; }
+.selector-estado.estado--enviado { background: #dbeaff; color: #1b3a7a; }
+.selector-estado.estado--entregado { background: #e6f6ee; color: #1f7a50; }
+main > section { margin-top: 2rem; }
+
 /* ===== Mensajes ===== */
 .alerta {
   padding: 0.8rem 1rem;

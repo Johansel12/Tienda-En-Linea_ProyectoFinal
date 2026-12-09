@@ -96,7 +96,10 @@ async function misPedidos(req, res) {
 
 async function listarPedidos(req, res, next) {
   try {
-    const pedidos = await Pedido.find().select('fecha total estado').sort({ fecha: -1 });
+    // Se trae el nombre y el email del cliente para mostrarlo en el panel
+    const pedidos = await Pedido.find()
+      .populate('usuario', 'nombre email')
+      .sort({ fecha: -1 });
     return res.json(pedidos);
   } catch (error) {
     return next(error);

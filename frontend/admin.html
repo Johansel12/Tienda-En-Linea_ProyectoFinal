@@ -12,7 +12,7 @@
 
   <main>
     <h1>Panel de administración</h1>
-    <p>Gestiona los productos de la tienda.</p>
+    <p>Gestiona los productos y los pedidos de la tienda.</p>
 
     <section class="tarjeta-form">
       <h2 id="titulo-formulario">Agregar producto</h2>
@@ -67,7 +67,20 @@
     <section>
       <h2>Pedidos</h2>
       <p id="estado-lista-pedidos" role="status"></p>
-      <ul id="lista-pedidos"></ul>
+      <div class="tabla-scroll">
+        <table class="tabla-pedidos">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>Productos</th>
+              <th>Total</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="lista-pedidos"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 
