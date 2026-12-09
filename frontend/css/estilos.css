@@ -184,6 +184,14 @@ main {
   font-size: 0.88rem;
 }
 .btn--secundario:hover:not(:disabled) { background: #fff; color: var(--azul-itla); transform: none; }
+/* Fuera de la barra (fondo claro), el botón secundario va en azul para que se vea */
+main .btn--secundario {
+  color: var(--azul-itla);
+  border-color: var(--azul-itla);
+  padding: 0.65rem 1.3rem;
+  font-size: 1rem;
+}
+main .btn--secundario:hover:not(:disabled) { background: var(--azul-itla); color: #fff; }
 .btn--bloque { width: 100%; }
 
 /* ===== Formularios ===== */
@@ -252,11 +260,58 @@ main {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .tarjeta:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
-.cuadricula {
+.cuadricula,
+.grid-tarjetas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 1.4rem;
 }
+/* Tarjetas del catálogo y del panel: foto pareja y botones al fondo */
+.cuadricula .tarjeta,
+.grid-tarjetas .tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.cuadricula .tarjeta img,
+.grid-tarjetas .tarjeta img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  background: var(--espuma);
+  border-radius: 12px;
+  margin-bottom: 0.4rem;
+}
+.cuadricula .tarjeta .btn,
+.grid-tarjetas .tarjeta .btn { margin-top: 0.3rem; }
+.grid-tarjetas .tarjeta .btn:last-child { margin-top: auto; }
+
+/* Barra de búsqueda y filtros del catálogo */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1rem 0 1.4rem;
+}
+.filtros input,
+.filtros select {
+  flex: 1 1 200px;
+  padding: 0.7rem 0.95rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 12px;
+  background: #fffdf8;
+  font: inherit;
+  color: var(--color-texto);
+}
+.filtros input { flex-basis: 320px; }
+.filtros input:focus,
+.filtros select:focus {
+  outline: none;
+  border-color: var(--turquesa);
+  box-shadow: 0 0 0 4px rgba(18, 165, 160, 0.18);
+}
+.alerta:empty { display: none; }
+
 .etiqueta {
   display: inline-block;
   background: var(--espuma);
