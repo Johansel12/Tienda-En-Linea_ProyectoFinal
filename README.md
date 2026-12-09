@@ -35,10 +35,9 @@ PORT=3000
 JWT_SECRET=cualquier_clave_larga
 ```
 
-Luego se cargan los datos de prueba y se levanta el servidor:
+Para levantar el servidor:
 
 ```bash
-npm run seed
 npm run dev
 ```
 
@@ -46,12 +45,38 @@ Con eso ya se puede abrir http://localhost:3000 en el navegador. El mismo servid
 
 ## Usuarios de prueba
 
-Estos se crean cuando se corre `npm run seed`:
+Usa una base separada de desarrollo llamada `tienda_pruebas` en la URI del `.env`.
+En el mismo archivo agrega `SEED_DB=tienda_pruebas` y define contraseñas distintas de
+al menos 12 caracteres en `SEED_ADMIN_PASSWORD` y `SEED_CLIENTE_PASSWORD`.
+Desde `backend`, ejecuta `npm run seed` (en PowerShell, `npm.cmd run seed`).
+El script crea los usuarios y un producto de demostración en la base de pruebas.
+Si repites el comando, conserva los datos y las contraseñas existentes.
 
 | Rol | Email | Contraseña |
 |-----|-------|------------|
-| Admin | | |
-| Cliente | | |
+| Admin | admin-prueba@example.com | La configurada en `SEED_ADMIN_PASSWORD` |
+| Cliente | cliente-prueba@example.com | La configurada en `SEED_CLIENTE_PASSWORD` |
+
+Inicia sesión como cliente y crea un pedido desde el carrito. Luego inicia sesión
+como administrador, abre `admin.html` y cambia el estado del pedido. El cliente
+puede comprobar el cambio entrando nuevamente a **Mis pedidos**.
+
+### Carrito y pedidos (Allan Sarante, 2023-1321)
+
+*Backend*
+
+- `models/Pedido.js`: pedido con usuario (referencia), items (producto, nombre, precio y cantidad), total, estado (pendiente, enviado o entregado) y fecha.
+- `POST /pedidos` (cliente): recibe `{ items: [{ producto, cantidad }] }`.
+  - El total lo calcula el backend con los precios de la base de datos, no con los que manda el navegador.
+  - Descuenta el stock de cada producto. Si no alcanza, responde `400` con un mensaje claro y no se crea el pedido.
+  - Si algo falla a mitad del proceso, devuelve el stock ya descontado.
+- `GET /pedidos/mis-pedidos` (cliente): devuelve solo los pedidos del usuario que inició sesión, del más nuevo al más viejo.
+- Ambas rutas usan `verificarToken` y `verificarRol('cliente')`: `401` sin token y `403` si el rol no corresponde.
+
+*Frontend*
+
+- `carrito.html`: cantidades editables, botón de quitar, total y botón de hacer pedido. El carrito se guarda en `localStorage` (clave `tienda_carrito`) y se conserva al recargar o cerrar sesión. Si cambió el precio o el stock de un producto, el carrito se actualiza solo y avisa. Si no hay sesión, manda al login y luego regresa al carrito.
+- `mis-pedidos.html`: historial con fecha, estado, productos y total (solo para clientes).
 
 ## Rutas de la API
 

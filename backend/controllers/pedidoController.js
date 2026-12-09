@@ -94,4 +94,30 @@ async function misPedidos(req, res) {
   }
 }
 
-module.exports = { crearPedido, misPedidos };
+async function listarPedidos(req, res, next) {
+  try {
+    const pedidos = await Pedido.find().select('fecha total estado').sort({ fecha: -1 });
+    return res.json(pedidos);
+  } catch (error) {
+    return next(error);
+  }
+}
+
+async function cambiarEstado(req, res, next) {
+  try {
+    const pedido = await Pedido.findById(req.params.id);
+    if (!pedido) return res.status(404).json({ mensaje: 'Pedido no encontrado' });
+    const { estado } = req.body || {};
+    if (!Pedido.schema.path('estado').enumValues.includes(estado)) {
+      return res.status(400).json({ mensaje: 'Estado no válido' });
+    }
+    pedido.estado = estado;
+    await pedido.save();
+    return res.json(pedido);
+  } catch (error) {
+    if (error.name === 'CastError') return res.status(400).json({ mensaje: 'ID no válido' });
+    return next(error);
+  }
+}
+
+module.exports = { crearPedido, misPedidos, listarPedidos, cambiarEstado };
