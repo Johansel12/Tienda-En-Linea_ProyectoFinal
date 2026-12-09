@@ -61,7 +61,7 @@ Inicia sesión como cliente y crea un pedido desde el carrito. Luego inicia sesi
 como administrador, abre `admin.html` y cambia el estado del pedido. El cliente
 puede comprobar el cambio entrando nuevamente a **Mis pedidos**.
 
-### Carrito y pedidos (Allan Sarante, 2023-1321)
+### Carrito y pedidos
 
 *Backend*
 
@@ -114,24 +114,3 @@ frontend/
   js/             el código de cada pantalla, más api.js y sesion.js que usan todas
   *.html          las pantallas
 ```
-
-## Notas para el equipo
-
-Para proteger una ruta en el backend se usan los dos middlewares, primero el del token y después el del rol:
-
-```js
-router.post('/', verificarToken, verificarRol('admin'), crearProducto);
-```
-
-Dentro del controlador ya se puede usar `req.usuario.id` y `req.usuario.rol`. Cuando suban su archivo de rutas, acuérdense de descomentar su línea en `app.js`.
-
-En el frontend, cada página nueva lleva `<header id="nav"></header>` para que salga el menú, y los scripts `js/sesion.js` y `js/api.js`. Si la página es solo para clientes o solo para el admin, se le pone al body `data-proteger="cliente"` o `data-proteger="admin"`, y si alguien entra sin sesión lo manda al login.
-
-Para llamar a la API usen `apiFetch`, que ya manda el token solo:
-
-```js
-const productos = await apiFetch('/productos?categoria=ropa');
-await apiFetch('/pedidos', { method: 'POST', body: { items } });
-```
-
-Las páginas tienen que llamarse `index.html` (catálogo), `carrito.html`, `mis-pedidos.html` y `admin.html`, porque así están puestas en el menú.
