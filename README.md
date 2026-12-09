@@ -49,8 +49,12 @@ Usa una base separada de desarrollo llamada `tienda_pruebas` en la URI del `.env
 En el mismo archivo agrega `SEED_DB=tienda_pruebas` y define contraseñas distintas de
 al menos 12 caracteres en `SEED_ADMIN_PASSWORD` y `SEED_CLIENTE_PASSWORD`.
 Desde `backend`, ejecuta `npm run seed` (en PowerShell, `npm.cmd run seed`).
-El script crea los usuarios y un producto de demostración en la base de pruebas.
+El script crea los usuarios y seis productos con fotos en dos categorías en la
+base de pruebas. Las fotos de demostración se cargan desde [DummyJSON](https://dummyjson.com/docs/products).
 Si repites el comando, conserva los datos y las contraseñas existentes.
+Para empezar de nuevo, ejecuta `npm run seed -- --reset` (en PowerShell,
+`npm.cmd run seed -- --reset`). Esta opción borra los usuarios, productos y
+pedidos de la base indicada en `SEED_DB` antes de cargar los datos otra vez.
 
 | Rol | Email | Contraseña |
 |-----|-------|------------|
