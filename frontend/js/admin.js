@@ -27,7 +27,7 @@ async function cargarProductos() {
     listaProductos.innerHTML = '';
 
     if (!productos.length) {
-      listaProductos.innerHTML = '<p>No hay productos registrados.</p>';
+      listaProductos.textContent = 'No hay productos registrados.';
       return;
     }
 
@@ -35,6 +35,16 @@ async function cargarProductos() {
       const tarjeta = document.createElement('article');
       tarjeta.className = 'tarjeta';
       tarjeta.style.padding = '1.2rem';
+
+      if (producto.imagen) {
+        const imagen = document.createElement('img');
+        imagen.src = producto.imagen;
+        imagen.alt = producto.nombre;
+        imagen.style.maxWidth = '100%';
+        imagen.style.height = '150px';
+        imagen.style.objectFit = 'contain';
+        tarjeta.appendChild(imagen);
+      }
 
       const nombre = document.createElement('h3');
       nombre.textContent = producto.nombre;
@@ -46,20 +56,32 @@ async function cargarProductos() {
       precio.className = 'precio';
       precio.textContent = `RD$ ${Number(producto.precio).toFixed(2)}`;
 
+      const categoria = document.createElement('p');
+      categoria.textContent = `Categoría: ${producto.categoria}`;
+
+      const stock = document.createElement('p');
+      stock.textContent = `Stock disponible: ${producto.stock}`;
+
       const botonEditar = document.createElement('button');
       botonEditar.className = 'btn btn--acento';
       botonEditar.textContent = 'Editar';
-      botonEditar.style.marginTop = '0.8rem';
       botonEditar.addEventListener('click', () => editarProducto(producto));
 
       const botonEliminar = document.createElement('button');
       botonEliminar.className = 'btn btn--peligro';
       botonEliminar.textContent = 'Eliminar';
-      botonEliminar.style.marginTop = '0.8rem';
-      botonEliminar.style.marginLeft = '0.4rem';
       botonEliminar.addEventListener('click', () => eliminarProducto(producto._id));
 
-      tarjeta.append(nombre, descripcion, precio, botonEditar, botonEliminar);
+      tarjeta.append(
+        nombre,
+        descripcion,
+        precio,
+        categoria,
+        stock,
+        botonEditar,
+        botonEliminar
+      );
+
       listaProductos.appendChild(tarjeta);
     });
 
@@ -74,6 +96,9 @@ function editarProducto(producto) {
   document.getElementById('nombre').value = producto.nombre;
   document.getElementById('descripcion').value = producto.descripcion;
   document.getElementById('precio').value = producto.precio;
+  document.getElementById('stock').value = producto.stock;
+  document.getElementById('categoria').value = producto.categoria;
+  document.getElementById('imagen').value = producto.imagen || '';
 
   tituloFormulario.textContent = 'Editar producto';
   btnGuardar.textContent = 'Actualizar producto';
@@ -106,7 +131,10 @@ formulario.addEventListener('submit', async (evento) => {
   const producto = {
     nombre: document.getElementById('nombre').value.trim(),
     descripcion: document.getElementById('descripcion').value.trim(),
-    precio: Number(document.getElementById('precio').value)
+    precio: Number(document.getElementById('precio').value),
+    stock: Number(document.getElementById('stock').value),
+    categoria: document.getElementById('categoria').value.trim(),
+    imagen: document.getElementById('imagen').value.trim()
   };
 
   try {
